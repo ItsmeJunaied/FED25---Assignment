@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-let products = [
+const products = [
   {
     id: 1,
     name: "Macbook Pro 13\u201d",

@@ -41,7 +41,7 @@ export default function StatisticsCard() {
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
         <div>
           <h3 className="m-0 text-[18px] font-semibold text-[#101828]">Statistics</h3>
-          <p className="m-0 text-sm text-[#667085]">Target you've set for each month</p>
+          <p className="m-0 text-sm text-[#667085]">Target you&apos;ve set for each month</p>
         </div>
         <div className="flex flex-row items-center gap-3 w-full lg:w-auto">
           <div className="flex rounded-xl bg-[#F2F4F7] p-1">

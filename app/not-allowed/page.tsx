@@ -43,7 +43,7 @@ export default function NotAllowedPage() {
           {/* Message */}
           <div className="space-y-4">
             <p className="text-lg text-gray-600">
-              You don't have admin access.
+              You don&apos;t have admin access.
             </p>
             <p className="text-gray-500">
               You are not admin. Please contact admin or login with admin email ID.

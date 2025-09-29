@@ -1,10 +1,11 @@
 'use client';
 
 import { Order } from '@/lib/mockData';
+import { ReactElement } from 'react';
 
 interface OrdersTableProps {
   orders: Order[];
-  getStatusBadge: (status: string) => JSX.Element;
+  getStatusBadge: (status: string) => ReactElement;
 }
 
 export default function OrdersTable({ orders, getStatusBadge }: OrdersTableProps) {

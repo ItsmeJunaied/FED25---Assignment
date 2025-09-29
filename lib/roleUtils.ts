@@ -1,4 +1,6 @@
-export function getUserRoleFromSession(user: any): 'admin' | 'customer' {
+export type AppUser = { role?: 'admin' | 'customer' } | null | undefined;
+
+export function getUserRoleFromSession(user: AppUser): 'admin' | 'customer' {
 
   if (user?.role) {
     return user.role;
@@ -8,6 +10,6 @@ export function getUserRoleFromSession(user: any): 'admin' | 'customer' {
   return 'customer';
 }
 
-export function isAdmin(user: any): boolean {
+export function isAdmin(user: AppUser): boolean {
   return getUserRoleFromSession(user) === 'admin';
 }

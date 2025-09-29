@@ -20,7 +20,7 @@ export default function SaleSection() {
 
           <div className="bg-gray-50 rounded-lg p-8 flex flex-col items-center justify-center text-center">
             <h2 className="text-3xl lg:text-4xl  text-gray-900 mb-4">
-              Don't Miss Out
+              Don&apos;t Miss Out
             </h2>
             <div className="text-5xl lg:text-6xl text-gray-900 mb-6">
               50% OFF

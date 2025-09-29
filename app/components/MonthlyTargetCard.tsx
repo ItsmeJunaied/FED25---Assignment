@@ -36,7 +36,7 @@ export default function MonthlyTargetCard() {
         </div>
 
         <p className="text-[16px] text-[#667085] mb-6 text-center">
-          You earn $3287 today, its higher than last month. Keep up your good
+          You earn $3287 today, it&apos;s higher than last month. Keep up your good
           work!
         </p>
       </div>
