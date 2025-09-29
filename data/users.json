@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "email": "admin@example.com",
+    "password": "admin123",
+    "name": "Admin User",
+    "role": "admin",
+    "createdAt": "2025-09-28T19:04:52.720Z"
+  },
+  {
+    "id": "2",
+    "email": "md.junaied.hossain@g.bracu.ac.bd",
+    "password": "123456",
+    "name": "md.junaied.hossain",
+    "role": "customer",
+    "createdAt": "2025-09-28T19:09:38.361Z"
+  }
+]
