@@ -1,7 +1,7 @@
 'use client';
 
 import { z } from 'zod';
-import { useForm } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 export interface ProductFormData {
@@ -9,9 +9,9 @@ export interface ProductFormData {
   price: string;
   stock: string;
   category: string;
-  description: string;
-  image: string;
-  variants: string;
+  description?: string;
+  image?: string;
+  variants?: string;
 }
 
 const schema = z.object({
@@ -35,7 +35,7 @@ const schema = z.object({
 interface ProductModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (values: ProductFormData) => void;
+  onSubmit: SubmitHandler<ProductFormData>;
   formData: ProductFormData;
   categories: string[];
   imagePreview: string;
@@ -53,17 +53,17 @@ export default function ProductModal({
   onImageChange,
   isEditing,
 }: ProductModalProps) {
-  if (!isOpen) return null;
-
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<ProductFormData>({
-    resolver: zodResolver(schema) as any,
+    resolver: zodResolver(schema),
     defaultValues: formData,
     mode: 'onBlur',
   });
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-white/20 backdrop-blur-md flex items-start sm:items-center justify-center z-50 p-2 sm:p-0">
@@ -77,7 +77,7 @@ export default function ProductModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit as any)} className="space-y-4 sm:space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <label className="block text-sm font-semibold text-black mb-2">Product Name *</label>

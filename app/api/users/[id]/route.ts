@@ -3,11 +3,12 @@ import { updateUserRoleWithStorage, findUserByEmailWithStorage } from '@/lib/ser
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
     const { role } = await request.json();
-    const userId = params.id;
+    const { id } = await context.params;
+    const userId = id;
 
     if (!role || !['admin', 'customer'].includes(role)) {
       return NextResponse.json(

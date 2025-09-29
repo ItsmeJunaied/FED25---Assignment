@@ -1,13 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { signIn, getSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { t } = useTranslation();
@@ -47,10 +47,10 @@ export default function LoginPage() {
         const session = await getSession();
         if (session?.user) {
           setAuth({
-            id: (session.user as any).id || session.user.email || '1',
+            id: session.user.id || session.user.email || '1',
             email: session.user.email || '',
             name: session.user.name || session.user.email || 'User',
-            role: (session.user as any).role || 'customer'
+            role: (session.user as { role?: 'admin' | 'customer' }).role || 'customer'
           });
           
           router.push('/');
@@ -194,5 +194,13 @@ export default function LoginPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   );
 }

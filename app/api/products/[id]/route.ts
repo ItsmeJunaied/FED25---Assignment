@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
-let products = [
+const products = [
   {
     id: 1,
     name: "Macbook Pro 13\u201d",
@@ -84,11 +84,12 @@ let products = [
 ];
 
 export async function GET(
-  request: Request,
-  { params }: { params: { id: string } }
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const productId = parseInt(params.id);
+    const { id } = await context.params;
+    const productId = parseInt(id);
     const product = products.find(p => p.id === productId);
 
     if (!product) {
@@ -113,11 +114,12 @@ export async function GET(
 }
 
 export async function PUT(
-  request: Request,
-  { params }: { params: { id: string } }
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const productId = parseInt(params.id);
+    const { id } = await context.params;
+    const productId = parseInt(id);
     const body = await request.json();
     const { name, price, stock, category, description, image, variants } = body;
 
@@ -164,11 +166,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const productId = parseInt(params.id);
+    const { id } = await context.params;
+    const productId = parseInt(id);
     const productIndex = products.findIndex(p => p.id === productId);
 
     if (productIndex === -1) {

@@ -1,5 +1,7 @@
 'use client';
 
+import { ReactElement } from 'react';
+
 interface User {
   id: string;
   name: string;
@@ -14,8 +16,8 @@ interface User {
 
 interface UsersTableProps {
   users: User[];
-  getRoleBadge: (role: string, userId: string, email: string) => JSX.Element;
-  getStatusBadge: (status: string) => JSX.Element;
+  getRoleBadge: (role: string, userId: string, email: string) => ReactElement;
+  getStatusBadge: (status: string) => ReactElement;
   formatDate: (dateString: string) => string;
   formatCurrency: (amount: number) => string;
 }

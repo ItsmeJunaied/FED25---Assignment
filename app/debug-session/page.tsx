@@ -2,11 +2,6 @@
 
 import { useSession } from 'next-auth/react';
 
-export const metadata = {
-  title: 'Debug Session | PIMJO',
-  description: 'Inspect the current NextAuth session payload.'
-};
-
 export default function DebugSessionPage() {
   const { data: session, status } = useSession();
 
